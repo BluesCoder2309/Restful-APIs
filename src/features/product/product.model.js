@@ -8,10 +8,23 @@ export default class ProductModel {
       this.price = price;
       this.sizes = sizes;
    }
-   static GetAll() {
+
+   static add(product) {
+      product.id = products.length + 1;
+      products.push(product);
+      return product;
+   }
+
+   static get(id) {
+      const product = products.find((i) => i.id == id);
+      return product;
+   }
+
+   static getAll() {
       return products;
    }
 }
+
 let products = [
    new ProductModel(
       1,
