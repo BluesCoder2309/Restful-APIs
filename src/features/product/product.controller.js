@@ -7,12 +7,14 @@ export default class ProductController {
    }
 
    addProduct(req, res) {
-      const { name, price, sizes } = req.body;
+      const { name, price, sizes, category, desc } = req.body;
       const newProduct = {
          name,
+         desc: desc || "",
          price: parseFloat(price),
-         sizes: sizes.split(","),
+         sizes: sizes ? sizes.split(",") : [],
          imageUrl: req.file.filename,
+         category: category || "",
       };
       const createdRecord = ProductModel.add(newProduct);
       res.status(201).send(createdRecord);
@@ -29,4 +31,14 @@ export default class ProductController {
    }
 
    rateProduct(req, res) {}
+
+   filterProducts(req, res) {
+      // Extract values from query parameters
+      const minPrice = parseFloat(req.query.minPrice);
+      const maxPrice = parseFloat(req.query.maxPrice);
+      const category = req.query.category;
+
+      const result = ProductModel.filter(minPrice, maxPrice, category);
+      return res.status(200).send(result);
+   }
 }

@@ -2,6 +2,7 @@
 import express from "express";
 import bodyParser from "body-parser";
 import productRouter from "./src/features/product/product.routes.js";
+import userRouter from "./src/features/user/user.routes.js";
 
 // Create Server
 const server = express();
@@ -10,6 +11,9 @@ server.use(bodyParser.json());
 
 // For requests related to product, redirect to product routes
 server.use("/api/products", productRouter);
+
+// For requests related to user signIn & signUp, redirect to user routes
+server.use("/api/users", userRouter);
 
 // Default request handler
 server.get("/", (req, res) => {

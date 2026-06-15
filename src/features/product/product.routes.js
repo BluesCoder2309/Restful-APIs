@@ -19,6 +19,9 @@ productRouter.post(
    productController.addProduct,
 );
 
+//http://localhost:3200/api/products/filter?minPrice=10&maxPrice=20&category=Category2
+productRouter.get("/filtered", productController.filterProducts)
+
 productRouter.get("/:id", productController.getOneProduct);
 
 export default productRouter;
